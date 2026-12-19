@@ -1,0 +1,140 @@
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#F9F8F6]/95 backdrop-blur-sm p-4 sm:p-10 opacity-0 transition-opacity duration-300">
+  <button id="lb-close" aria-label="Close" class="fixed top-6 right-6 text-[#847F7A] hover:text-[#2C2A29] text-2xl font-light px-2">&times;</button>
+  <button id="lb-prev" aria-label="Previous" class="fixed left-4 sm:left-8 top-1/2 -translate-y-1/2 text-[#847F7A] hover:text-[#2C2A29] text-2xl p-2">&#8592;</button>
+  <button id="lb-next" aria-label="Next" class="fixed right-4 sm:right-8 top-1/2 -translate-y-1/2 text-[#847F7A] hover:text-[#2C2A29] text-2xl p-2">&#8594;</button>
+
+  <div class="max-w-5xl w-full flex flex-col items-center">
+    <img id="lb-img" src="" alt="" class="max-h-[74vh] max-w-full object-contain shadow-sm">
+    <div class="w-full max-w-2xl mt-6 text-center space-y-2">
+      <div class="flex items-center justify-center gap-3">
+        <h2 id="lb-title" class="font-serif-en text-xl tracking-wide text-[#2C2A29]"></h2>
+        <span id="lb-date" class="text-xs text-[#847F7A] tracking-wider"></span>
+      </div>
+      <p id="lb-selection" class="hidden text-xs tracking-wider text-[#57534E]"></p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] tracking-wider text-[#847F7A]">
+        <span id="lb-exif"></span>
+        <a id="lb-location-wrap" href="#" class="hidden items-center gap-1 hover:text-[#2C2A29] underline underline-offset-4 decoration-[#D6D1C9] hover:decoration-[#2C2A29] transition">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+          </svg>
+          <span id="lb-location"></span>
+        </a>
+      </div>
+      <div id="lb-tags" class="flex justify-center gap-2 pt-1"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll('.photo-card'))
+      .sort((a, b) => Number(a.dataset.index || 0) - Number(b.dataset.index || 0));
+  if (!cards.length) return;
+
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lb-img');
+  const title = document.getElementById('lb-title');
+  const date = document.getElementById('lb-date');
+  const exif = document.getElementById('lb-exif');
+  const locWrap = document.getElementById('lb-location-wrap');
+  const locText = document.getElementById('lb-location');
+  const tagsBox = document.getElementById('lb-tags');
+  let current = 0;
+
+  function render(index) {
+    current = (index + cards.length) % cards.length;
+    const d = cards[current].dataset;
+    img.src = d.full;
+    img.alt = d.title;
+    title.textContent = d.title;
+    date.textContent = d.date;
+    exif.textContent = d.exif;
+
+    if (/^L\d{7}/.test(d.title)) {
+      title.classList.add('hidden');
+    } else {
+      title.classList.remove('hidden');
+      title.textContent = d.title;
+    }
+
+    if (d.location) {
+          locText.textContent = d.location;
+          if (d.placeUrl) {
+            locWrap.href = d.placeUrl;
+            locWrap.classList.remove('pointer-events-none');
+          } else {
+            locWrap.removeAttribute('href');
+            locWrap.classList.add('pointer-events-none');
+          }
+          locWrap.classList.remove('hidden');
+          locWrap.classList.add('inline-flex');
+        } else {
+          locWrap.classList.add('hidden');
+          locWrap.classList.remove('inline-flex');
+    }
+
+    const sel = document.getElementById('lb-selection');
+        if (d.selection) {
+          sel.innerHTML = '';
+          if (d.lfiUrl) {
+            const a = document.createElement('a');
+            a.href = d.lfiUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'inline-flex items-center gap-1 hover:text-[#2C2A29] underline underline-offset-4 decoration-[#D6D1C9] hover:decoration-[#2C2A29] transition';
+            a.textContent = `${d.selection} ↗`;
+            sel.appendChild(a);
+          } else {
+            sel.textContent = d.selection;
+          }
+          sel.classList.remove('hidden');
+        } else {
+          sel.classList.add('hidden');
+        }
+
+
+    tagsBox.innerHTML = '';
+    if (d.tags) {
+      d.tags.split(',').filter(Boolean).forEach(tag => {
+        const slug = tag.trim().toLowerCase().replace(/\s+/g, '-');
+        const a = document.createElement('a');
+        a.href = `/tags/${encodeURIComponent(slug)}/`;
+        a.textContent = `#${tag.trim()}`;
+        a.className = 'text-[11px] text-[#847F7A] hover:text-[#2C2A29] transition';
+        tagsBox.appendChild(a);
+      });
+    }
+  }
+
+  function open(index) {
+    render(index);
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+    requestAnimationFrame(() => lb.classList.remove('opacity-0'));
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lb.classList.add('opacity-0');
+    setTimeout(() => {
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }, 250);
+  }
+
+  cards.forEach((card, i) => card.addEventListener('click', () => open(i)));
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', () => render(current - 1));
+  document.getElementById('lb-next').addEventListener('click', () => render(current + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.classList.contains('hidden')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') render(current - 1);
+    if (e.key === 'ArrowRight') render(current + 1);
+  });
+})();
+</script>

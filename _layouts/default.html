@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  {% include head_ogp.html %}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F9F8F6;
+      --text-main: #2C2A29;
+      --text-muted: #847F7A;
+      --border-soft: #E9E6E1;
+    }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Serif JP', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-en { font-family: 'Cormorant Garamond', serif; }
+    .font-serif-jp { font-family: 'Noto Serif JP', serif; }
+  </style>
+  {% include analytics.html %}
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="max-w-6xl w-full mx-auto px-5 sm:px-6 pt-10 sm:pt-12 pb-6 sm:pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <a href="{{ '/' | relative_url }}" class="font-serif-en text-3xl tracking-wider font-normal hover:opacity-75 transition">
+        {{ site.title }}
+      </a>
+      <p class="text-xs tracking-widest text-[#847F7A] mt-1 uppercase">Photography</p>
+    </div>
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-7 text-[11px] sm:text-xs tracking-wider sm:tracking-widest uppercase text-[#847F7A]">
+      <a href="{{ '/' | relative_url }}" class="hover:text-[#2C2A29] transition {% if page.url == '/' %}text-[#2C2A29] border-b border-[#2C2A29] pb-0.5{% endif %}">Gallery</a>
+      <a href="{{ '/archives/' | relative_url }}" class="hover:text-[#2C2A29] transition {% if page.url contains '/archives' or page.layout == 'archive' %}text-[#2C2A29] border-b border-[#2C2A29] pb-0.5{% endif %}">Archive</a>
+      <a href="{{ '/places/' | relative_url }}" class="hover:text-[#2C2A29] transition {% if page.url contains '/places' or page.layout == 'place' %}text-[#2C2A29] border-b border-[#2C2A29] pb-0.5{% endif %}">Places</a>
+      <a href="{{ '/selection/' | relative_url }}" class="hover:text-[#2C2A29] transition {% if page.url contains '/selection' %}text-[#2C2A29] border-b border-[#2C2A29] pb-0.5{% endif %}">Selection</a>
+      <a href="{{ '/about/' | relative_url }}" class="hover:text-[#2C2A29] transition {% if page.url contains '/about' %}text-[#2C2A29] border-b border-[#2C2A29] pb-0.5{% endif %}">About</a>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-6xl w-full mx-auto px-6 flex-1">
+    {{ content }}
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-6 py-12 mt-16 border-t border-[#E9E6E1] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#847F7A] tracking-wider">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.url | remove_first: "https://" | remove_first: "http://" | split: "/" | first }} All rights reserved.</p>
+    <p class="font-serif-en italic text-sm">Captured in quiet light.</p>
+  </footer>
+
+  {% include lightbox.html %}
+</body>
+</html>

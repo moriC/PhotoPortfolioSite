@@ -1,0 +1,38 @@
+# このファイルを _config.local.yml にコピーし、自分の環境に合わせて編集してください。
+# _config.local.yml は Git 管理外（.gitignore 対象）です。
+
+title: "My Portfolio"
+email: ""
+description: >-
+  Your site description here.
+url: "https://example.com"
+twitter_username: ""
+github_username: ""
+
+# 利用する場合のみ設定（空文字なら計測タグを出さない想定）
+cloudflare_beacon_token: ""
+google_analytics: ""   # 例: "G-XXXXXXXXXX"
+
+# About ページ設定（実値は _config.local.yml で上書き）
+about:
+  bio: ""
+  gear: []
+
+# SNS・外部リンク（フル URL で指定。空文字の項目は非表示）
+social:
+  instagram: ""
+  x: ""
+  github: ""
+  lfi: ""
+  facebook: ""
+  threads: ""
+  youtube: ""
+  bluesky: ""
+  note: ""
+
+# 上記以外のカスタムリンクを追加したい場合（任意）
+# 例:
+# social_extra:
+#   - label: "Flickr"
+#     url: "https://www.flickr.com/photos/example/"
+social_extra: []

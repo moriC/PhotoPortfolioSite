@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+{% assign place_photos = site.data.photos | where: "location", page.place_name %}
+
+<div class="flex items-baseline justify-between pb-8 mb-8 border-b border-[#E9E6E1]">
+  <div>
+    <p class="text-[11px] uppercase tracking-widest text-[#847F7A]">Location</p>
+    <h1 class="font-serif-jp text-2xl sm:text-3xl font-light tracking-wide mt-1">{{ page.title }}</h1>
+  </div>
+  <a href="{{ '/places/' | relative_url }}" class="text-xs tracking-wider text-[#847F7A] hover:text-[#2C2A29] transition">
+    &larr; All Places
+  </a>
+</div>
+
+{% include photo_grid.html photos=place_photos %}

@@ -1,0 +1,66 @@
+# Welcome to Jekyll!
+#
+# This config file is meant for settings that affect your whole blog, values
+# which you are expected to set up once and rarely edit after that. If you find
+# yourself editing this file very often, consider using Jekyll's data files
+# feature for the data you need to update frequently.
+#
+# For technical reasons, this file is *NOT* reloaded automatically when you use
+# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
+#
+# If you need help with YAML syntax, here are some quick references for you:
+# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
+# https://learnxinyminutes.com/docs/yaml/
+#
+# Site settings
+# These are used to personalize your new site. If you look in the HTML files,
+# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
+# You can create any custom variable you would like, and they will be accessible
+# in the templates via {{ site.myvariable }}.
+
+# Site settings
+# ドメイン・メールアドレス・計測ID・個人固有の値は _config.local.yml に記述してください。
+# （_config.local.yml.example をコピーして作成します）
+title: "Photo Portfolio"
+email: ""
+description: >-
+  A static photo portfolio site built with Jekyll.
+baseurl: ""
+url: "https://example.com"
+twitter_username: ""
+github_username: ""
+
+# Build settings
+plugins:
+  - jekyll-feed
+
+# Exclude from processing.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - source_photos
+  - scripts
+  - vendor
+  - test
+  - Rakefile
+  - .env.deploy
+  - .env.deploy.example
+  - _config.local.yml
+  - _config.local.yml.example
+  - .rubocop.yml
+  - README.md
+
+# Analytics（実値は _config.local.yml で上書き）
+# Cloudflare Web Analytics を使う場合
+cloudflare_beacon_token: ""
+
+# Google Analytics 4 (GA4) を使う場合
+google_analytics: ""

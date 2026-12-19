@@ -1,0 +1,49 @@
+{%- comment -%} タイトル・説明文・URLの決定 {%- endcomment -%}
+{%- if page.url == "/" -%}
+  {%- assign og_title = site.title -%}
+{%- else -%}
+  {%- assign og_title = page.title | append: " — " | append: site.title -%}
+{%- endif -%}
+
+{%- assign og_description = page.description | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign og_url = page.url | replace: "index.html", "" | absolute_url -%}
+
+{%- comment -%} ページ種別に応じたOGP画像の自動選択 {%- endcomment -%}
+{%- if page.og_image -%}
+  {%- assign og_image_path = page.og_image -%}
+{%- elsif site.og_image -%}
+  {%- assign og_image_path = site.og_image -%}
+{%- elsif page.layout == "archive" -%}
+  {%- assign month_photos = site.data.photos | where: "year_month", page.year_month -%}
+  {%- assign og_image_path = month_photos.first.thumb -%}
+{%- elsif page.layout == "tag" -%}
+  {%- assign tagged_photos = site.data.photos | where_exp: "item", "item.tags contains page.tag_name" -%}
+  {%- assign og_image_path = tagged_photos.first.thumb -%}
+{%- elsif page.layout == "place" -%}
+    {%- assign place_photos = site.data.photos | where: "location", page.place_name -%}
+    {%- assign og_image_path = place_photos.first.thumb -%}
+{%- else -%}
+  {%- assign og_image_path = site.data.photos.first.thumb -%}
+{%- endif -%}
+
+<meta name="description" content="{{ og_description }}">
+<link rel="canonical" href="{{ og_url }}">
+
+<!-- Open Graph / OGP -->
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_description }}">
+<meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:locale" content="ja_JP">
+{%- if og_image_path %}
+<meta property="og:image" content="{{ og_image_path | absolute_url }}">
+{%- endif %}
+
+<!-- X (Twitter) Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title }}">
+<meta name="twitter:description" content="{{ og_description }}">
+{%- if og_image_path %}
+<meta name="twitter:image" content="{{ og_image_path | absolute_url }}">
+{%- endif %}

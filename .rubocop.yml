@@ -1,0 +1,26 @@
+AllCops:
+  NewCops: enable
+  Exclude:
+    - 'vendor/**/*'
+    - '_site/**/*'
+
+# クラス・モジュールコメントの強制をオフ
+Style/Documentation:
+  Enabled: false
+
+# テストコードは長くなりがちなので Metrics 系を除外
+Metrics/MethodLength:
+  Exclude:
+    - 'test/**/*'
+Metrics/AbcSize:
+  Exclude:
+    - 'test/**/*'
+Metrics/ClassLength:
+  Exclude:
+    - 'test/**/*'
+Metrics/BlockLength:
+  Exclude:
+    - 'test/**/*'
+Lint/AmbiguousBlockAssociation:
+      Exclude:
+        - 'test/**/*'

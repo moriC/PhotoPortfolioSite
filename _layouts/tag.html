@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+{% assign tagged_photos = site.data.photos | where_exp: "item", "item.tags contains page.tag_name" %}
+
+<div class="flex items-baseline justify-between pb-8 mb-8 border-b border-[#E9E6E1]">
+  <div>
+    <p class="text-[11px] uppercase tracking-widest text-[#847F7A]">Tag</p>
+    <h1 class="font-serif-en text-3xl tracking-wide mt-1">{{ page.title }}</h1>
+  </div>
+  <a href="{{ '/' | relative_url }}" class="text-xs tracking-wider text-[#847F7A] hover:text-[#2C2A29] transition">
+    &larr; Back to Gallery
+  </a>
+</div>
+
+{% include photo_grid.html photos=tagged_photos %}

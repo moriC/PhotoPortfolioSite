@@ -1,0 +1,61 @@
+<div id="masonry-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+  {% for photo in include.photos %}
+  <figure
+    class="photo-card group cursor-pointer"
+    data-index="{{ forloop.index0 }}"
+    data-full="{{ photo.full | relative_url }}"
+    data-title="{{ photo.title | escape }}"
+    data-date="{{ photo.date_label }}"
+    data-exif="{{ photo.exif | escape }}"
+    data-location="{{ photo.location | escape }}"
+    data-selection="{% if photo.lfi_selection %}Leica LFI Gallery Selection - {{ photo.lfi_selection | escape }}{% endif %}"
+    data-lfi-url="{{ photo.lfi_url | escape }}"
+    data-tags="{{ photo.tags | join: ',' | escape }}"
+    data-place-url="{% if photo.place_slug %}{{ '/places/' | append: photo.place_slug | append: '/' | relative_url }}{% endif %}"
+  >
+    <div class="overflow-hidden bg-[#EFEDE9]">
+      <img
+        src="{{ photo.thumb | relative_url }}"
+        alt="{{ photo.title | escape }}"
+        loading="lazy"
+        class="w-full h-auto block transition duration-700 ease-out group-hover:scale-[1.02]"
+      >
+    </div>
+  </figure>
+  {% endfor %}
+</div>
+
+<script>
+(() => {
+  const grid = document.getElementById('masonry-grid');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.photo-card'));
+  if (!cards.length) return;
+
+  let currentCols = 0;
+
+  function layoutMasonry() {
+    const width = window.innerWidth;
+    const cols = width >= 1024 ? 3 : (width >= 640 ? 2 : 1);
+    if (cols === currentCols) return;
+    currentCols = cols;
+
+    const colWrappers = Array.from({ length: cols }, () => {
+      const div = document.createElement('div');
+      div.className = 'flex flex-col gap-6';
+      return div;
+    });
+
+    cards.forEach((card, idx) => {
+      colWrappers[idx % cols].appendChild(card);
+    });
+
+    grid.innerHTML = '';
+    colWrappers.forEach(col => grid.appendChild(col));
+  }
+
+  layoutMasonry();
+  window.addEventListener('resize', layoutMasonry);
+})();
+</script>

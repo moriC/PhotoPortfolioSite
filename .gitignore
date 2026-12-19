@@ -1,0 +1,31 @@
+# ローカル環境・秘密情報
+.env.deploy
+_config.local.yml
+
+# 写真データ（公開しない）
+source_photos/
+assets/images/thumbs/
+assets/images/full/
+
+# 自動生成されるメタデータ・位置情報キャッシュ
+_data/photos.yml
+_data/places.yml
+_data/place_slugs.yml
+_data/geo_cache.json
+
+# 自動生成されるアーカイブ・場所ページ（一覧用 index.* を残したい場合は行を調整）
+archives/*.md
+archives/*.markdown
+places/*.md
+places/*.markdown
+tags/*.md
+tags/*.markdown
+
+# Jekyll / Bundler / OS 生成物
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
+.DS_Store
